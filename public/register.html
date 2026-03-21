@@ -1,0 +1,25 @@
+<h2>Registro</h2>
+
+<input id="username" placeholder="Usuario">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="register()">Registrar</button>
+
+<script>
+
+function register(){
+
+fetch("/register",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+username:username.value,
+password:password.value
+})
+})
+
+.then(()=>alert("Usuario registrado"))
+
+}
+
+</script>
